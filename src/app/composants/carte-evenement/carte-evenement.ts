@@ -1,10 +1,10 @@
 import { Component, computed, input, output } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Evenement } from '../../modeles/evenement';
-
+import { EtatPlaces } from '../../pipes/etat-places';
 @Component({
   selector: 'carte-evenement',
-  imports: [DatePipe],
+  imports: [DatePipe, EtatPlaces],
   templateUrl: './carte-evenement.html',
   styleUrl: './carte-evenement.css',
 })

@@ -1,12 +1,23 @@
 <h1>Événements</h1>
 <p class="favoris">⭐ Favoris : {{ nombreFavoris() }}</p>
-
+<div class="filtres">
+  <input type="search" placeholder="Rechercher par titre ou club" [(ngModel)]="recherche" />
+  <select [value]="categorie()" (change)="changerCategorie($event)">
+    <option value="toutes">Toutes</option>
+    <option value="atelier">Atelier</option>
+    <option value="conference">Conférence</option>
+    <option value="competition">Compétition</option>
+    <option value="sortie">Sortie</option>
+  </select>
+  <select [value]="tri()" (change)="changerTri($event)">
+    <option value="date-asc">Date croissante</option>
+    <option value="date-desc">Date décroissante</option>
+    <option value="places">Places restantes</option>
+  </select>
+</div>
 <div class="grille">
-  @for (evenement of evenements(); track evenement.id) {
-    <carte-evenement
-      [evenement]="evenement"
-      (favori)="ajouterFavori($event)"
-    />
+   @for (evenement of evenements() | filtreEvenements: recherche() : categorie() | triEvenements: tri(); track evenement.id) {
+    <carte-evenement [evenement]="evenement" (favori)="ajouterFavori($event)"/>
   } @empty {
     <p>Aucun événement ne correspond à votre recherche</p>
   }

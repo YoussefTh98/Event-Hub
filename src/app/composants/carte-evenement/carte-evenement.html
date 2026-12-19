@@ -19,6 +19,9 @@
   <p class="prix" [class.gratuit]="evenement().gratuit">
   {{ evenement().gratuit ? 'Gratuit' : 'Payant' }}
 </p>
+<p class="places">
+  {{ (evenement().capacite - evenement().placesReservees) | etatPlaces }}
+</p>
 
   <button type="button" (click)="ajouterAuxFavoris()">
     Ajouter aux favoris
