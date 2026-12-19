@@ -1,2 +1,13 @@
-<h1>Les événements</h1>
-<p>La liste des événements sera ajoutée à la prochaine étape.</p>
+<h1>Événements</h1>
+<p class="favoris">⭐ Favoris : {{ nombreFavoris() }}</p>
+
+<div class="grille">
+  @for (evenement of evenements(); track evenement.id) {
+    <carte-evenement
+      [evenement]="evenement"
+      (favori)="ajouterFavori($event)"
+    />
+  } @empty {
+    <p>Aucun événement ne correspond à votre recherche</p>
+  }
+</div>

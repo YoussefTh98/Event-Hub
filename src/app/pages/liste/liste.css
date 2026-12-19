@@ -1,3 +1,28 @@
+:host {
+  display: block;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
 h1 {
-  color: #4338ca;
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  color: var(--primaire);
+}
+
+.favoris {
+  display: inline-block;
+  margin: 0 0 1.5rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 600;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.5rem;
 }

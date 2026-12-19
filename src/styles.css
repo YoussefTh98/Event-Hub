@@ -1,4 +1,15 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --primaire: #4f46e5;
+  --primaire-fonce: #4338ca;
+  --fond: #f1f5ff;
+  --texte: #1e1b4b;
+  --texte-doux: #64748b;
+}
+
 body {
   margin: 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  color: var(--texte);
+  background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%);
+  min-height: 100vh;
 }
