@@ -1,45 +1,34 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { Injectable, computed, signal } from '@angular/core';
 import { Utilisateur } from '../modeles/utilisateur';
 
-@Injectable({
-  providedIn: 'root',
-})
+interface Compte extends Utilisateur {
+  motDePasse: string;
+}
+
+@Injectable({ providedIn: 'root' })
 export class Session {
-  private readonly utilisateurEtat = signal<Utilisateur | null>(null);
+  private readonly comptes: Compte[] = [
+    { email: 'etudiant@iset.tn', motDePasse: 'etudiant123', nom: 'Étudiant ISET', role: 'etudiant' },
+    { email: 'club@iset.tn', motDePasse: 'club123', nom: 'Club ISET', role: 'organisateur' },
+  ];
 
-  readonly utilisateur = this.utilisateurEtat.asReadonly();
+  private readonly _utilisateur = signal<Utilisateur | null>(null);
 
-  readonly connecte = computed(() => this.utilisateur() !== null);
-
-  readonly role = computed(() => this.utilisateur()?.role ?? null);
+  readonly utilisateur = this._utilisateur.asReadonly();
+  readonly connecte = computed(() => this._utilisateur() !== null);
+  readonly role = computed(() => this._utilisateur()?.role ?? null);
 
   connecter(email: string, motDePasse: string): boolean {
-    const adresse = email.trim().toLowerCase();
+    const compte = this.comptes.find(
+      c => c.email === email.trim().toLowerCase() && c.motDePasse === motDePasse,
+    );
+    if (!compte) return false;
 
-    if (adresse === 'etudiant@iset.tn' && motDePasse === 'etudiant123') {
-      this.utilisateurEtat.set({
-        email: adresse,
-        nom: 'Amine Etudiant',
-        role: 'etudiant',
-      });
-
-      return true;
-    }
-
-    if (adresse === 'club@iset.tn' && motDePasse === 'club123') {
-      this.utilisateurEtat.set({
-        email: adresse,
-        nom: 'Sarra Organisatrice',
-        role: 'organisateur',
-      });
-
-      return true;
-    }
-
-    return false;
+    this._utilisateur.set({ email: compte.email, nom: compte.nom, role: compte.role });
+    return true;
   }
 
   deconnecter(): void {
-    this.utilisateurEtat.set(null);
+    this._utilisateur.set(null);
   }
 }

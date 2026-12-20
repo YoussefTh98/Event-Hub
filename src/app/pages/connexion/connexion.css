@@ -1,41 +1,30 @@
 .connexion {
-  max-width: 400px;
-  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 360px;
+  margin: 32px auto;
   padding: 24px;
-  background: white;
-  border: 1px solid #ddd;
+  border: 1px solid #e2e8f0;
   border-radius: 12px;
 }
 
-h1 {
-  color: #4338ca;
-}
-
-form {
-  display: grid;
-  gap: 12px;
-}
-
-input,
-button {
-  padding: 12px;
-  border-radius: 6px;
-  font: inherit;
-}
-
 input {
-  min-width: 0;
-  border: 1px solid #ccc;
-}
-
-button {
-  background: #4338ca;
-  color: white;
-  border: 0;
-  cursor: pointer;
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
 }
 
 .erreur {
-  margin: 0;
-  color: #b91c1c;
+  color: #dc2626;
+}
+
+button {
+  margin-top: 8px;
+  padding: 10px;
+  background: #2563eb;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
 }

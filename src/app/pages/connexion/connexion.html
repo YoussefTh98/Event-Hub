@@ -1,41 +1,27 @@
-<section class="connexion">
+<form class="connexion" [formGroup]="formulaire" (ngSubmit)="soumettre()">
   <h1>Connexion</h1>
 
-  <form [formGroup]="formulaire" (ngSubmit)="connecter()">
-    <label for="email">E-mail</label>
-    <input
-      id="email"
-      type="email"
-      formControlName="email"
-      autocomplete="username"
-    />
+  <label for="email">E-mail</label>
+  <input id="email" type="email" formControlName="email" />
+  @if (formulaire.controls.email.touched && formulaire.controls.email.invalid) {
+    <small class="erreur">
+      @if (formulaire.controls.email.hasError('required')) {
+        L'e-mail est obligatoire.
+      } @else {
+        L'e-mail n'est pas valide.
+      }
+    </small>
+  }
 
-    @if (
-      formulaire.controls.email.invalid &&
-      formulaire.controls.email.touched
-    ) {
-      <p class="erreur">Saisissez un e-mail valide.</p>
-    }
+  <label for="mdp">Mot de passe</label>
+  <input id="mdp" type="password" formControlName="motDePasse" />
+  @if (formulaire.controls.motDePasse.touched && formulaire.controls.motDePasse.invalid) {
+    <small class="erreur">Le mot de passe est obligatoire.</small>
+  }
 
-    <label for="mot-de-passe">Mot de passe</label>
-    <input
-      id="mot-de-passe"
-      type="password"
-      formControlName="motDePasse"
-      autocomplete="current-password"
-    />
+  @if (erreur()) {
+    <p class="erreur">Identifiants incorrects.</p>
+  }
 
-    @if (
-      formulaire.controls.motDePasse.invalid &&
-      formulaire.controls.motDePasse.touched
-    ) {
-      <p class="erreur">Le mot de passe est obligatoire.</p>
-    }
-
-    @if (erreur()) {
-      <p class="erreur" role="alert">{{ erreur() }}</p>
-    }
-
-    <button type="submit">Se connecter</button>
-  </form>
-</section>
+  <button type="submit">Se connecter</button>
+</form>
