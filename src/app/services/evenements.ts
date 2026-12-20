@@ -10,4 +10,12 @@ export class Evenements {
   this._liste.update(liste =>
     liste.map(e => (e.id === id ? { ...e, placesReservees: e.placesReservees + delta } : e)),
   );
-}}
+  }
+  ajouter(donnees: Omit<Evenement, 'id' | 'placesReservees'>): Evenement {
+  const id = Math.max(0, ...this._liste().map((e) => e.id)) + 1;
+  const evenement: Evenement = { ...donnees, id, placesReservees: 0 };
+  this._liste.update((liste) => [...liste, evenement]);
+  return evenement;
+}
+
+}
