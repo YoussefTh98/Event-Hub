@@ -12,7 +12,7 @@
     }
   </div>
 
-  <h2>{{ evenement().titre }}</h2>
+  <h2><a [routerLink]="['/evenements', evenement().id]">{{ evenement().titre }}</a></h2>
   <p>{{ evenement().club }}</p>
   <p>{{ evenement().date | date: 'EEE d MMM y, HH:mm' }}</p>
   <p>{{ evenement().lieu }}</p>

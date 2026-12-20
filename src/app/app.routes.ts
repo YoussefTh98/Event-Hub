@@ -12,6 +12,10 @@ export const routes: Routes = [
     component: Liste,
   },
   {
+    path: 'evenements/:id',
+    loadComponent: () => import('./pages/detail/detail').then(m => m.Detail),
+  },
+  {
     path: 'connexion',
     loadComponent: () =>
       import('./pages/connexion/connexion').then(
