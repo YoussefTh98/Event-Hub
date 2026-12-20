@@ -1,3 +1,33 @@
-h1 {
-  color: #4338ca;
+.reservations {
+  max-width: 720px;
+  margin: 24px auto;
+}
+
+.ligne {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+p {
+  margin: 2px 0;
+}
+
+button {
+  padding: 8px 16px;
+  background: #dc2626;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
 }

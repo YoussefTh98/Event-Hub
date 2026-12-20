@@ -45,20 +45,11 @@ p {
   font-size: 0.95rem;
 }
 
-.badge,
 .statut {
   padding: 0.25rem 0.75rem;
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 600;
-}
-
-.atelier { background: #ede9fe; color: #5b21b6; }
-.conference { background: #dbeafe; color: #1d4ed8; }
-.competition { background: #ffe4e6; color: #be123c; }
-.sortie { background: #d1fae5; color: #047857; }
-
-.statut {
   background: #374151;
   color: #fff;
 }

@@ -4,10 +4,11 @@ import { RouterLink } from '@angular/router';
 import { Evenements } from '../../services/evenements';
 import { Reservations } from '../../services/reservations';
 import { EtatPlaces } from '../../pipes/etat-places';
+import { BadgeCategorie } from '../../composants/badge-categorie/badge-categorie';
 
 @Component({
   selector: 'detail',
-  imports: [DatePipe, RouterLink, EtatPlaces],
+  imports: [DatePipe, RouterLink, EtatPlaces, BadgeCategorie],
   templateUrl: './detail.html',
   styleUrl: './detail.css',
 })

@@ -1,11 +1,18 @@
-<h1>Mes réservations</h1>
-<p>
-  Nombre de réservations :
-  {{ reservations.nombreReservations() }}
-</p>
+<section class="reservations">
+  <h1>Mes réservations</h1>
 
-@if (reservations.nombreReservations() === 0) {
-  <p>Vous n’avez aucune réservation.</p>
-}
-
-<p>La gestion complète des réservations sera ajoutée plus tard.</p>
+  @for (ligne of lignes(); track ligne.reservation.id) {
+    <article class="ligne">
+      <div>
+        <h2>{{ ligne.evenement?.titre }}</h2>
+        <p>Date de l'événement : {{ ligne.evenement?.date | date: 'EEE d MMM y, HH:mm' }}</p>
+        <p>Places : {{ ligne.reservation.nbPlaces }}</p>
+        <p>Réservé le : {{ ligne.reservation.dateReservation | date: 'd MMM y, HH:mm' }}</p>
+      </div>
+      <button type="button" (click)="annuler(ligne.reservation.id)">Annuler</button>
+    </article>
+  } @empty {
+    <p>Vous n'avez aucune réservation pour le moment.</p>
+    <a routerLink="/evenements">Découvrir les événements</a>
+  }
+</section>
