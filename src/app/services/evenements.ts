@@ -1,10 +1,18 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, signal , effect } from '@angular/core';
 import { Evenement } from '../modeles/evenement';
 import { EVENEMENTS_INITIAUX } from '../donnees/evenements';
-
+import { ecrire, lire } from './stockage';
 @Injectable({ providedIn: 'root' })
 export class Evenements {
-  private readonly _liste = signal<Evenement[]>([...EVENEMENTS_INITIAUX]);
+  private readonly _liste = signal<Evenement[]>(
+    lire<Evenement[]>('eventhub.evenements', EVENEMENTS_INITIAUX).map((e) => ({
+      ...e,
+      date: new Date(e.date),
+    })),
+  );
+  constructor() {
+    effect(() => ecrire('eventhub.evenements', this._liste()));
+  }
   readonly liste = this._liste.asReadonly();
   ajusterPlaces(id: number, delta: number): void {
   this._liste.update(liste =>

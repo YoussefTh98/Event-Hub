@@ -1,16 +1,26 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal, effect } from '@angular/core';
 import { Reservation } from '../modeles/reservation';
 import { Evenements } from './evenements';
 import { Session } from './session';
-
+import { ecrire, lire } from './stockage';
 @Injectable({
   providedIn: 'root',
 })
 export class Reservations {
   private readonly session = inject(Session);
   private readonly evenements = inject(Evenements);
-  private readonly reservationsEtat = signal<Reservation[]>([]);
-  private prochainId = 1;
+  private readonly reservationsEtat = signal<Reservation[]>(
+  lire<Reservation[]>('eventhub.reservations', []).map((r) => ({
+    ...r,
+    dateReservation: new Date(r.dateReservation),
+  })),
+);
+    private prochainId =
+    Math.max(0, ...this.reservationsEtat().map((r) => r.id)) + 1;
+
+  constructor() {
+    effect(() => ecrire('eventhub.reservations', this.reservationsEtat()));
+  }
   readonly reservations = this.reservationsEtat.asReadonly();
   readonly mesReservations = computed(() => {
     const email = this.session.utilisateur()?.email;

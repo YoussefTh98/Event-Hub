@@ -5,10 +5,10 @@ import { Evenements } from '../../services/evenements';
 import { Reservations } from '../../services/reservations';
 import { EtatPlaces } from '../../pipes/etat-places';
 import { BadgeCategorie } from '../../composants/badge-categorie/badge-categorie';
-
+import {Recommandations} from '../../composants/recommandations/recommandations';
 @Component({
   selector: 'detail',
-  imports: [DatePipe, RouterLink, EtatPlaces, BadgeCategorie],
+  imports: [DatePipe, RouterLink, EtatPlaces, BadgeCategorie, Recommandations],
   templateUrl: './detail.html',
   styleUrl: './detail.css',
 })

@@ -1,0 +1,11 @@
+<section class="recommandations">
+  <h2>Dans la même catégorie</h2>
+  @for (e of similaires(); track e.id) {
+    <a [routerLink]="['/evenements', e.id]">
+      <strong>{{ e.titre }}</strong>
+      <span>{{ e.date | date: 'dd/MM/yyyy' }}</span>
+    </a>
+  } @empty {
+    <p>Aucun autre événement dans cette catégorie.</p>
+  }
+</section>

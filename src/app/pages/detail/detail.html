@@ -11,7 +11,6 @@
       <li>Lieu : {{ e.lieu }}</li>
       <li>{{ e.gratuit ? 'Gratuit' : 'Payant' }}</li>
     </ul>
-
     <div class="remplissage">
       <progress [value]="e.placesReservees" [max]="e.capacite"></progress>
       <span>{{ e.placesReservees }} / {{ e.capacite }} ({{ taux() }} %)</span>
@@ -26,6 +25,13 @@
     <p class="termine">Vous êtes déjà inscrit</p>
     } @else {
     <a class="bouton" [routerLink]="['/evenements', e.id, 'reserver']">Réserver</a>
+    }
+    @defer (on viewport) {
+      <recommandations [evenement]="e" />
+    } @placeholder {
+      <p>Recommandations…</p>
+    } @loading (minimum 500ms) {
+      <p>Chargement des recommandations…</p>
     }
     </article>
 } @else {
