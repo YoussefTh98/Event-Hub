@@ -2,8 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'app-introuvable',
-  standalone: true,
+  selector: 'introuvable',
   imports: [RouterLink],
   templateUrl: './introuvable.html',
   styleUrl: './introuvable.css',
