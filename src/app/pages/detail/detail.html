@@ -19,13 +19,15 @@
     <p class="places">{{ restantes() | etatPlaces }}</p>
 
     @if (termine()) {
-      <p class="termine">Événement terminé</p>
+    <p class="termine">Événement terminé</p>
     } @else if (complet()) {
-      <p class="termine">Événement complet</p>
+    <p class="termine">Événement complet</p>
+    } @else if (dejaInscrit()) {
+    <p class="termine">Vous êtes déjà inscrit</p>
     } @else {
-      <a class="bouton" [routerLink]="['/evenements', e.id, 'reserver']">Réserver</a>
+    <a class="bouton" [routerLink]="['/evenements', e.id, 'reserver']">Réserver</a>
     }
-  </article>
+    </article>
 } @else {
   <div class="introuvable">
     <p>Événement introuvable.</p>

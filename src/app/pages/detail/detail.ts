@@ -2,6 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Evenements } from '../../services/evenements';
+import { Reservations } from '../../services/reservations';
 import { EtatPlaces } from '../../pipes/etat-places';
 
 @Component({
@@ -12,11 +13,12 @@ import { EtatPlaces } from '../../pipes/etat-places';
 })
 export class Detail {
   private readonly service = inject(Evenements);
+  private readonly reservations = inject(Reservations);
 
   readonly id = input.required<string>();
 
   readonly evenement = computed(() =>
-    this.service.liste().find(e => e.id === Number(this.id())),
+    this.service.liste().find((e) => e.id === Number(this.id())),
   );
 
   readonly restantes = computed(() => {
@@ -35,4 +37,9 @@ export class Detail {
   });
 
   readonly complet = computed(() => this.restantes() <= 0);
+
+  readonly dejaInscrit = computed(() => {
+    const e = this.evenement();
+    return !!e && this.reservations.mesReservations().some((r) => r.evenementId === e.id);
+  });
 }

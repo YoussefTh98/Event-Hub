@@ -11,6 +11,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/detail/detail').then((m) => m.Detail),
   },
   {
+  path: 'evenements/:id/reserver',
+  canActivate: [authGuard],
+  loadComponent: () => import('./pages/reservation/reservation').then((m) => m.ReservationPage),
+  },
+  {
     path: 'connexion',
     loadComponent: () => import('./pages/connexion/connexion').then((m) => m.Connexion),
   },
